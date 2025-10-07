@@ -1,0 +1,53 @@
+openapi: 3.0.3
+info:
+  title: Dernier Metro
+  version: "1.0"
+servers:
+  - url: http://localhost:5001
+paths:
+  /next-metro:
+    get:
+      parameters:
+        - in: query
+          name: station
+          schema: { type: string }
+          required: true
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  station: { type: string }
+                  line: { type: string }
+                  headwayMin: { type: integer }
+                  nextArrival: { type: string }
+        "400":
+          description: bad request
+  /last-metro:
+    get:
+      parameters:
+        - in: query
+          name: station
+          schema: { type: string }
+          required: true
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  station: { type: string }
+                  lastMetro: { type: string }
+                  line: { type: string }
+                  tz: { type: string }
+        "400":
+          description: bad request
+        "404":
+          description: not found
+        "500":
+          description: error

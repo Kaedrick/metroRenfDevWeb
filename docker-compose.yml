@@ -1,0 +1,32 @@
+services:
+  api:
+    build: ./api
+    environment:
+      - PGUSER=app
+      - PGPASSWORD=app
+      - PGDATABASE=dernier_metro
+      - PGHOST=postgres
+      - PGPORT=5432
+    ports:
+      - "5001:5001"
+    depends_on:
+      - postgres
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=app
+      - POSTGRES_PASSWORD=app
+      - POSTGRES_DB=dernier_metro
+    volumes:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/0_schema.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/1_seed.sql:ro
+    ports:
+      - "5433:5432"
+  swagger:
+    image: swaggerapi/swagger-ui
+    environment:
+      - SWAGGER_JSON=/openapi/openapi.yaml
+    volumes:
+      - ./openapi:/openapi:ro
+    ports:
+      - "8080:8080"
